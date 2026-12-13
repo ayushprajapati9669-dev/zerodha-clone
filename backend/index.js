@@ -100,7 +100,12 @@ app.use("/api/backtest", backtestRoutes);
 
 app.use("/api/tournaments", tournamentRoutes);
 
-
+app.get("/health", (req, res) => {
+      res.status(200).json({
+            status: "OK",
+            message: "Zerodha Clone Backend is running",
+      });
+});
 // ===============================
 // SOCKET.IO
 // ===============================
