@@ -11,6 +11,11 @@ import {
 } from "../services/smsService.js";
 import userValidationSchema from "../schemas/userValidationSchema.js";
 
+process.env.NODE_ENV = "test";
+delete process.env.TWILIO_ACCOUNT_SID;
+delete process.env.TWILIO_AUTH_TOKEN;
+delete process.env.TWILIO_VERIFY_SERVICE_SID;
+
 const JWT_SECRET = process.env.JWT_SECRET || "zerodha_jwt_secret_key_12345";
 
 describe("OTP Authentication System", () => {
