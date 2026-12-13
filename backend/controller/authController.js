@@ -5,6 +5,10 @@ import passport from "../config/passport.js";
 import Fund from "../models/FundsModel.js";
 import generateClientId from "../services/generateClientId.js";
 import OtpChallenge from "../models/OtpChallengeModel.js";
+import {
+      getAuthCookieOptions,
+      getClearAuthCookieOptions,
+} from "../utils/authCookieOptions.js";
 // ===============================
 // REGISTER USER
 // ===============================
@@ -128,12 +132,7 @@ const registerUser = async (req, res) => {
                   }
             );
 
-            res.cookie("token", token, {
-                  httpOnly: true,
-                  secure: false, // localhost
-                  sameSite: "none",
-                  maxAge: 24 * 60 * 60 * 1000,
-            });
+            res.cookie("token", token, getAuthCookieOptions());
 
             // 7. Successful response with auto-login token
             return res.status(201).json({
@@ -198,12 +197,7 @@ export const loginUser = async (req, res, next) => {
                   );
 
                   // 4. Cookie set karna
-                  res.cookie("token", token, {
-                        httpOnly: true,
-                        secure: false, // localhost ke liye
-                        sameSite: "lax",
-                        maxAge: 24 * 60 * 60 * 1000,
-                  });
+                  res.cookie("token", token, getAuthCookieOptions());
 
                   // 5. Last login update
                   try {
@@ -224,11 +218,7 @@ export const loginUser = async (req, res, next) => {
 };
 
 const logoutUser = (req, res) => {
-      res.clearCookie("token", {
-            httpOnly: true,
-            secure: false,
-            sameSite: "lax",
-      });
+      res.clearCookie("token", getClearAuthCookieOptions());
 
       return res.status(200).json({
             success: true,
@@ -434,12 +424,7 @@ const logoutOtherSessions = async (req, res) => {
                   },
             );
 
-            res.cookie("token", newToken, {
-                  httpOnly: true,
-                  secure: false,
-                  sameSite: "lax",
-                  maxAge: 24 * 60 * 60 * 1000,
-            });
+            res.cookie("token", newToken, getAuthCookieOptions());
 
             return res.status(200).json({
                   success: true,
@@ -490,11 +475,7 @@ const deleteAccount = async (req, res) => {
 
             await User.findByIdAndDelete(req.user.userId);
 
-            res.clearCookie("token", {
-                  httpOnly: true,
-                  secure: false,
-                  sameSite: "lax",
-            });
+            res.clearCookie("token", getClearAuthCookieOptions());
 
             return res.status(200).json({
                   success: true,

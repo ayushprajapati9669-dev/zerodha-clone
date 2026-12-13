@@ -1,6 +1,7 @@
 import jwt from "jsonwebtoken";
 import User from "../models/UserModel.js";
 import { createChallenge, verifyChallenge } from "../services/otpService.js";
+import { getAuthCookieOptions } from "../utils/authCookieOptions.js";
 
 // Send OTP
 export const sendOtp = async (req, res) => {
@@ -110,12 +111,7 @@ export const loginOtp = async (req, res, next) => {
     );
 
     // 4. Set Cookie
-    res.cookie("token", token, {
-      httpOnly: true,
-      secure: false, // localhost
-      sameSite: "lax",
-      maxAge: 24 * 60 * 60 * 1000,
-    });
+    res.cookie("token", token, getAuthCookieOptions());
 
     // 5. Update last login
     await User.findByIdAndUpdate(user._id, { lastLogin: new Date() });
