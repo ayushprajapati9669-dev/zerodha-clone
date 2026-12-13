@@ -1,10 +1,11 @@
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 
-const API_BASE_URL = "http://localhost:3000/api/analytics";
+const API_URL = `${API_BASE_URL}/api/analytics`;
 
 // Configure axios instance with credentials for cookies
 const api = axios.create({
-  baseURL: API_BASE_URL,
+  baseURL: API_URL,
   withCredentials: true,
 });
 

@@ -64,7 +64,7 @@ function TournamentJoinModal({ tournament, onConfirm, onClose, loading, initialE
       setProfile(currentUser);
     } else {
       axios
-        .get("http://localhost:3000/api/auth/me", { withCredentials: true })
+        .get("/api/auth/me", { withCredentials: true })
         .then((res) => {
           if (res.data?.user) setProfile(res.data.user);
         })

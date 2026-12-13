@@ -41,7 +41,7 @@ function Orders() {
     setIsLoading(true);
 
     axios
-      .get("http://localhost:3000/api/orders", {
+      .get("/api/orders", {
         withCredentials: true,
       })
       .then((res) => {
@@ -67,7 +67,7 @@ function Orders() {
 
     axios
       .post(
-        "http://localhost:3000/api/orders/cancel-limit",
+        "/api/orders/cancel-limit",
         {
           orderId: selectedOrderId,
         },

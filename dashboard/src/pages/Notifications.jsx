@@ -5,7 +5,7 @@ import { AppContext } from "../context/AppContext";
 import NotificationDetailModal from "../components/NotificationDetailModal.jsx";
 import "../styles/Notifications.css";
 
-const API_URL = "http://localhost:3000/api/notifications";
+const API_URL = "/api/notifications";
 
 const CATEGORIES = [
   { value: "all", label: "All" },

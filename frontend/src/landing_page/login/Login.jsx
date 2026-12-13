@@ -30,7 +30,7 @@ function Login() {
 
     try {
       setLoading(true);
-      await axios.post("http://localhost:3000/api/auth/otp/send", {
+      await axios.post("/api/auth/otp/send", {
         mobile,
         purpose: "login",
       });
@@ -56,7 +56,7 @@ function Login() {
     try {
       setLoading(true);
       const response = await axios.post(
-        "http://localhost:3000/api/auth/login/otp",
+        "/api/auth/login/otp",
         { mobile, otp },
         { withCredentials: true }
       );

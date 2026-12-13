@@ -37,7 +37,7 @@ function Positions() {
     setErrorMessage("");
 
     axios
-      .get("http://localhost:3000/api/positions", { withCredentials: true })
+      .get("/api/positions", { withCredentials: true })
       .then((res) => {
         setPositionsData(res.data);
       })

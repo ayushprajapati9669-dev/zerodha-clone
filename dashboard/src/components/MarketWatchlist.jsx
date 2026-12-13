@@ -53,7 +53,7 @@ function MarketWatchlist() {
       setIsWatchlistsLoading(true);
       setWatchlistError("");
 
-      const response = await axios.get("http://localhost:3000/api/watchlists", {
+      const response = await axios.get("/api/watchlists", {
         withCredentials: true,
       });
 
@@ -150,7 +150,7 @@ function MarketWatchlist() {
       if (isAlreadyInActive) {
         // DELETE from active watchlist
         await axios.delete(
-          `http://localhost:3000/api/watchlists/${activeWatchlistId}/symbols/${encodeURIComponent(
+          `/api/watchlists/${activeWatchlistId}/symbols/${encodeURIComponent(
             symbol
           )}`,
           { withCredentials: true }
@@ -175,7 +175,7 @@ function MarketWatchlist() {
 
       // ADD to active watchlist
       const response = await axios.post(
-        `http://localhost:3000/api/watchlists/${activeWatchlistId}/symbols`,
+        `/api/watchlists/${activeWatchlistId}/symbols`,
         {
           symbol,
           companyName: stock.companyName || symbol,
@@ -210,7 +210,7 @@ function MarketWatchlist() {
     try {
       setWatchlistError("");
       const response = await axios.post(
-        "http://localhost:3000/api/watchlists",
+        "/api/watchlists",
         { name },
         { withCredentials: true }
       );
@@ -241,7 +241,7 @@ function MarketWatchlist() {
     try {
       setWatchlistError("");
       const response = await axios.patch(
-        `http://localhost:3000/api/watchlists/${activeWatchlistId}`,
+        `/api/watchlists/${activeWatchlistId}`,
         { name },
         { withCredentials: true }
       );
@@ -271,7 +271,7 @@ function MarketWatchlist() {
     try {
       setWatchlistError("");
       await axios.delete(
-        `http://localhost:3000/api/watchlists/${activeWatchlistId}`,
+        `/api/watchlists/${activeWatchlistId}`,
         { withCredentials: true }
       );
 

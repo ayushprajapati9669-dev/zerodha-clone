@@ -1,6 +1,7 @@
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 
-const API_BASE = "http://localhost:3000/api/tournaments";
+const API_BASE = `${API_BASE_URL}/api/tournaments`;
 
 const withCreds = { withCredentials: true };
 

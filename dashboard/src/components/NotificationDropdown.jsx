@@ -81,7 +81,7 @@ function NotificationDropdown() {
   const markAllNotificationsAsRead = async () => {
     try {
       await axios.patch(
-        "http://localhost:3000/api/notifications/read-all",
+        "/api/notifications/read-all",
         {},
         {
           withCredentials: true,
@@ -106,7 +106,7 @@ function NotificationDropdown() {
   const markNotificationAsRead = async (notificationId) => {
     try {
       await axios.patch(
-        `http://localhost:3000/api/notifications/${notificationId}/read`,
+        `/api/notifications/${notificationId}/read`,
         {},
         {
           withCredentials: true,
@@ -143,7 +143,7 @@ function NotificationDropdown() {
   const deleteNotification = async (notificationId) => {
     try {
       await axios.delete(
-        `http://localhost:3000/api/notifications/${notificationId}`,
+        `/api/notifications/${notificationId}`,
         {
           withCredentials: true,
         },

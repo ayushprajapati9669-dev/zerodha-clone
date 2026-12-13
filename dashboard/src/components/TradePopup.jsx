@@ -67,7 +67,7 @@ function TradePopup() {
   useEffect(() => {
     const getAllHoldings = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/api/holdings",{withCredentials:true});
+        const res = await axios.get("/api/holdings",{withCredentials:true});
 
         const holding = res.data?.find(
           (stock) => stock.symbol === selectedStock.symbol,
@@ -93,7 +93,7 @@ function TradePopup() {
   useEffect(() => {
     const getAllPositions = async () => {
       try {
-        const res = await axios.get("http://localhost:3000/api/positions", {
+        const res = await axios.get("/api/positions", {
           withCredentials: true,
         });
 
@@ -233,7 +233,7 @@ function TradePopup() {
     try {
       // Send order to backend
       await axios.post(
-        "http://localhost:3000/api/orders",
+        "/api/orders",
         {
           symbol: selectedStock.symbol,
           companyName: selectedStock.companyName,

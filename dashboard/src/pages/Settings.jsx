@@ -159,7 +159,7 @@ function Settings() {
       setSaving(true);
 
       const response = await axios.put(
-        "http://localhost:3000/api/auth/profile",
+        "/api/auth/profile",
         {
           name: name.trim(),
           mobile: mobile.trim(),
@@ -216,7 +216,7 @@ function Settings() {
       setChangingPassword(true);
 
       const response = await axios.put(
-        "http://localhost:3000/api/auth/password",
+        "/api/auth/password",
         {
           currentPassword,
           newPassword,
@@ -264,7 +264,7 @@ function Settings() {
       setLoggingOutSessions(true);
 
       const response = await axios.post(
-        "http://localhost:3000/api/auth/logout-other-sessions",
+        "/api/auth/logout-other-sessions",
         {},
         {
           withCredentials: true,
@@ -307,7 +307,7 @@ function Settings() {
     try {
       setDeletingAccount(true);
 
-      await axios.delete("http://localhost:3000/api/auth/account", {
+      await axios.delete("/api/auth/account", {
         data: {
           password: deletePassword,
         },

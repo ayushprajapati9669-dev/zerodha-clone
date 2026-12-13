@@ -57,7 +57,7 @@ function StockChartPopup() {
         setChartData([]);
 
         const response = await axios.get(
-          `http://localhost:3000/api/market/prices/${encodeURIComponent(
+          `/api/market/prices/${encodeURIComponent(
             selectedChartStock.symbol,
           )}/history`,
           {

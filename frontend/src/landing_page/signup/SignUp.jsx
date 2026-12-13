@@ -45,7 +45,7 @@ function SignUp() {
     
     try {
       setLoading(true);
-      await axios.post("http://localhost:3000/api/auth/otp/send", {
+      await axios.post("/api/auth/otp/send", {
         mobile,
         purpose: "signup",
       });
@@ -69,7 +69,7 @@ function SignUp() {
 
     try {
       setLoading(true);
-      const response = await axios.post("http://localhost:3000/api/auth/register/verify-mobile", {
+      const response = await axios.post("/api/auth/register/verify-mobile", {
         mobile,
         otp,
       });
@@ -107,7 +107,7 @@ function SignUp() {
     try {
       setLoading(true);
       const response = await axios.post(
-        "http://localhost:3000/api/auth/register",
+        "/api/auth/register",
         {
           name,
           email,

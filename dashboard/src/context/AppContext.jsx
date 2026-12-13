@@ -186,7 +186,7 @@ export function AppProvider({ children }) {
   useEffect(() => {
     const fetchCurrentUser = async () => {
       try {
-        const response = await axios.get("http://localhost:3000/api/auth/me", {
+        const response = await axios.get("/api/auth/me", {
           withCredentials: true,
         });
 
@@ -217,7 +217,7 @@ export function AppProvider({ children }) {
         setNotificationsError("");
 
         const response = await axios.get(
-          "http://localhost:3000/api/notifications",
+          "/api/notifications",
           {
             params: {
               page: 1,
@@ -398,7 +398,7 @@ export function AppProvider({ children }) {
       const nextPage = notificationPagination.page + 1;
 
       const response = await axios.get(
-        "http://localhost:3000/api/notifications",
+        "/api/notifications",
         {
           params: {
             page: nextPage,
@@ -444,7 +444,7 @@ export function AppProvider({ children }) {
       setMarketPricesError("");
 
       const response = await axios.get(
-        "http://localhost:3000/api/market/prices",
+        "/api/market/prices",
       );
 
       const prices = {};
@@ -496,7 +496,7 @@ export function AppProvider({ children }) {
       try {
         setIsFundLoading(true);
 
-        const response = await axios.get("http://localhost:3000/api/funds", {
+        const response = await axios.get("/api/funds", {
           withCredentials: true,
         });
 
@@ -528,7 +528,7 @@ export function AppProvider({ children }) {
 
         setHoldingsError("");
 
-        const response = await axios.get("http://localhost:3000/api/holdings", {
+        const response = await axios.get("/api/holdings", {
           withCredentials: true,
         });
 
@@ -558,7 +558,7 @@ export function AppProvider({ children }) {
 
     try {
       await axios.post(
-        "http://localhost:3000/api/auth/logout",
+        "/api/auth/logout",
         {},
         {
           withCredentials: true,

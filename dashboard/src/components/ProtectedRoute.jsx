@@ -8,7 +8,7 @@ function ProtectedRoute({ children }) {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const Response = await axios.get("http://localhost:3000/api/auth/me", {
+        const Response = await axios.get("/api/auth/me", {
           withCredentials: true,
         });
 

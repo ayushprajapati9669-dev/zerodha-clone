@@ -32,7 +32,7 @@ function Funds() {
 
     axios
       .post(
-        `http://localhost:3000/api/funds/add`,
+        `/api/funds/add`,
         {
           fundAmount: fundAmount,
         },
@@ -64,7 +64,7 @@ function Funds() {
 
     axios
       .post(
-        `http://localhost:3000/api/funds/withdraw`,
+        `/api/funds/withdraw`,
         {
           withdrawAmount: withdrawAmount,
         },
@@ -90,7 +90,7 @@ function Funds() {
   };
   useEffect(() => {
     axios
-      .get(`http://localhost:3000/api/funds/transactions`, {
+      .get(`/api/funds/transactions`, {
         withCredentials: true,
       })
       .then((res) => {

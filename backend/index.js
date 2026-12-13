@@ -34,31 +34,29 @@ dotenv.config();
 const app = express();
 
 const PORT = process.env.PORT || 3000;
+const allowedOrigins = [
+      "http://localhost:5173",
+      "http://localhost:5174",
+      ...(process.env.CLIENT_URLS || "")
+            .split(",")
+            .map((url) => url.trim())
+            .filter(Boolean),
+];
+const corsOptions = {
+      origin: [...new Set(allowedOrigins)],
+      credentials: true,
+};
 
 // Create HTTP server
 const server = createServer(app);
 
 // Create Socket.IO server
 export const io = new Server(server, {
-      cors: {
-            origin: [
-                  "http://localhost:5173",
-                  "http://localhost:5174",
-            ],
-            credentials: true,
-      },
+      cors: corsOptions,
 });
 
 // Middleware
-app.use(
-      cors({
-            origin: [
-                  "http://localhost:5173",
-                  "http://localhost:5174",
-            ],
-            credentials: true,
-      }),
-);
+app.use(cors(corsOptions));
 
 app.use(bodyParser.json());
 

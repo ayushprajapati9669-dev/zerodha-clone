@@ -1,7 +1,7 @@
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 
-const API_URL =
-      "http://localhost:3000/api/notifications/preferences";
+const API_URL = `${API_BASE_URL}/api/notifications/preferences`;
 
 // =========================================
 // GET NOTIFICATION PREFERENCES

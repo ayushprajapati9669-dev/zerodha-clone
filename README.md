@@ -487,7 +487,7 @@ GEMINI_API_KEY=
 
 Without Twilio credentials, OTP send fails in non-test environments. Without TrueData credentials, live prices and history will not populate. Without `GEMINI_API_KEY`, AI chat will fail.
 
-Frontend and dashboard currently hardcode `http://localhost:3000` (no `VITE_` env files).
+The frontend and dashboard use `VITE_API_URL` for backend requests and default to `http://localhost:3000` for local development. Set `VITE_API_URL` in the deployment environment to the backend's public base URL.
 
 ### 3. Run the three processes
 

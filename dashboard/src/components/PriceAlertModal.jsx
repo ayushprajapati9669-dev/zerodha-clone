@@ -1,10 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../config/api";
 import "../styles/PriceAlertModal.css";
-
-const API_BASE_URL =
-  (typeof import.meta !== "undefined" && import.meta.env?.VITE_BACKEND_URL) ||
-  "http://localhost:3000";
 
 const DEFAULT_MARKET_STOCKS = [
   { symbol: "RELIANCE", companyName: "Reliance Industries" },

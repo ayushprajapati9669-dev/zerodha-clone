@@ -43,7 +43,7 @@ const AIAssistant = () => {
     try {
       setIsChatsLoading(true);
 
-      const response = await axios.get("http://localhost:3000/api/ai/chats", {
+      const response = await axios.get("/api/ai/chats", {
         withCredentials: true,
       });
 
@@ -74,7 +74,7 @@ const AIAssistant = () => {
       setSelectedChatId(chatId);
 
       const response = await axios.get(
-        `http://localhost:3000/api/ai/chats/${chatId}`,
+        `/api/ai/chats/${chatId}`,
         {
           withCredentials: true,
         },
@@ -112,7 +112,7 @@ const AIAssistant = () => {
     if (isLoading) return;
 
     try {
-      await axios.delete(`http://localhost:3000/api/ai/chats/${chatId}`, {
+      await axios.delete(`/api/ai/chats/${chatId}`, {
         withCredentials: true,
       });
 
@@ -164,7 +164,7 @@ const AIAssistant = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:3000/api/ai/chat",
+        "/api/ai/chat",
         {
           message: userMessage,
           chatId: selectedChatId,
