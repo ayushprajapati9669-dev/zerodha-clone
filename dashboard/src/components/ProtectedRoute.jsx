@@ -1,6 +1,12 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 
+const frontendLoginUrl = new URL(
+  "/login",
+  import.meta.env.VITE_FRONTEND_URL ||
+    (import.meta.env.DEV ? "http://localhost:5173" : window.location.origin),
+).toString();
+
 function ProtectedRoute({ children }) {
   const [loading, setLoading] = useState(true);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -28,8 +34,7 @@ function ProtectedRoute({ children }) {
   }
 
   if (!isAuthenticated) {
-    // Login frontend runs on 5173; this dashboard runs on 5174
-    window.location.href = "http://localhost:5173/login";
+    window.location.href = frontendLoginUrl;
     return null;
   }
 

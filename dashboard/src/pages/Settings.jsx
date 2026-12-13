@@ -314,7 +314,7 @@ function Settings() {
         withCredentials: true,
       });
 
-      window.location.href = "http://localhost:5174/";
+      window.location.href = "/";
     } catch (error) {
       console.error(error);
 

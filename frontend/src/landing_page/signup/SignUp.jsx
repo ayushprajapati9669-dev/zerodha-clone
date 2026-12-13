@@ -2,6 +2,12 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 
+const dashboardUrl = new URL(
+  "/dashboard",
+  import.meta.env.VITE_DASHBOARD_URL ||
+    (import.meta.env.DEV ? "http://localhost:5174" : window.location.origin),
+).toString();
+
 function SignUp() {
   // 1: Mobile, 2: OTP, 3: Details, 4: Success
   const [step, setStep] = useState(1);
@@ -121,7 +127,7 @@ function SignUp() {
       setStep(4);
       // Auto-login and redirect to dashboard
       setTimeout(() => {
-        window.location.href = "http://localhost:5174/dashboard";
+        window.location.href = dashboardUrl;
       }, 1500);
     } catch (error) {
       const errors = error.response?.data?.errors;
@@ -376,7 +382,7 @@ function SignUp() {
             <p className="text-muted mb-4" style={{ fontSize: "0.9rem" }}>
               Welcome aboard! You have been automatically logged in. Redirecting to your dashboard...
             </p>
-            <a href="http://localhost:5174/dashboard" className="btn btn-primary w-100 py-2">
+            <a href={dashboardUrl} className="btn btn-primary w-100 py-2">
               Go to Dashboard Now
             </a>
           </div>

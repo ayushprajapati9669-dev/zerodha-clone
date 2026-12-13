@@ -2,6 +2,12 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
 
+const dashboardUrl = new URL(
+  "/dashboard",
+  import.meta.env.VITE_DASHBOARD_URL ||
+    (import.meta.env.DEV ? "http://localhost:5174" : window.location.origin),
+).toString();
+
 function Login() {
   const [mobile, setMobile] = useState("");
   const [otp, setOtp] = useState("");
@@ -61,8 +67,7 @@ function Login() {
         { withCredentials: true }
       );
       
-      // Dashboard runs on port 5174; login frontend is on 5173
-      window.location.href = "http://localhost:5174/dashboard";
+      window.location.href = dashboardUrl;
     } catch (error) {
       console.log(error);
       setError(error.response?.data?.message || "Invalid OTP.");
