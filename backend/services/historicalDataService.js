@@ -4,9 +4,6 @@ import axios from "axios";
 const AUTH_URL = "https://auth.truedata.in/token";
 const HISTORY_BASE_URL = "https://history.truedata.in";
 
-const username = process.env.TRUEDATA_USERNAME;
-const password = process.env.TRUEDATA_PASSWORD;
-
 let cachedAccessToken = null;
 let tokenExpiryTime = 0;
 
@@ -14,6 +11,8 @@ const getAccessToken = async () => {
   if (cachedAccessToken && Date.now() < tokenExpiryTime) {
     return cachedAccessToken;
   }
+  const username = process.env.TRUEDATA_USERNAME?.trim();
+  const password = process.env.TRUEDATA_PASSWORD?.trim();
   if (!username || !password) {
     throw new Error("TrueData credentials missing in environment variables.");
   }

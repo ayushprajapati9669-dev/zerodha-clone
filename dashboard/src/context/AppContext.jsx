@@ -1,12 +1,7 @@
 import { createContext, useState, useEffect } from "react";
 import axios from "axios";
 import socket from "../socket";
-
-const frontendLoginUrl = new URL(
-  "/login",
-  import.meta.env.VITE_FRONTEND_URL ||
-    (import.meta.env.DEV ? "http://localhost:5173" : window.location.origin),
-).toString();
+import { FRONTEND_LOGIN_URL } from "../config/api";
 
 export const AppContext = createContext();
 
@@ -571,7 +566,7 @@ export function AppProvider({ children }) {
         },
       );
 
-      window.location.href = frontendLoginUrl;
+      window.location.href = FRONTEND_LOGIN_URL;
     } catch (error) {
       console.log(error);
 

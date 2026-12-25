@@ -1,8 +1,26 @@
 import { GoogleGenAI } from "@google/genai";
+import AppError from "../utils/AppError.js";
 
-const ai = new GoogleGenAI({
-      apiKey: process.env.GEMINI_API_KEY,
-});
+let cachedAiClient = null;
+let cachedApiKey = null;
+
+const getAiClient = () => {
+      const apiKey = process.env.GEMINI_API_KEY?.trim();
+
+      if (!apiKey) {
+            throw new AppError(
+                  "AI assistant is not configured (GEMINI_API_KEY missing).",
+                  503,
+            );
+      }
+
+      if (!cachedAiClient || cachedApiKey !== apiKey) {
+            cachedAiClient = new GoogleGenAI({ apiKey });
+            cachedApiKey = apiKey;
+      }
+
+      return cachedAiClient;
+};
 
 const SYSTEM_INSTRUCTION = `
 You are an AI assistant inside a stock trading and portfolio management application.
@@ -40,6 +58,8 @@ ${context || "No user-specific data has been provided."}
 User's question:
 ${message}
 `;
+
+      const ai = getAiClient();
 
       const response = await ai.models.generateContent({
             model: "gemini-3.5-flash-lite",

@@ -1,12 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import axios from "axios";
-
-const dashboardUrl = new URL(
-  "/dashboard",
-  import.meta.env.VITE_DASHBOARD_URL ||
-    (import.meta.env.DEV ? "http://localhost:5174" : window.location.origin),
-).toString();
+import { DASHBOARD_URL } from "../../config/api";
 
 function Login() {
   const [mobile, setMobile] = useState("");
@@ -67,7 +62,7 @@ function Login() {
         { withCredentials: true }
       );
       
-      window.location.href = dashboardUrl;
+      window.location.href = DASHBOARD_URL;
     } catch (error) {
       console.log(error);
       setError(error.response?.data?.message || "Invalid OTP.");

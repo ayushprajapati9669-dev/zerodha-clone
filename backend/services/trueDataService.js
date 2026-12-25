@@ -9,9 +9,11 @@ import { checkPendingTournamentLimitOrders } from "./tournamentService.js";
 // TRUE DATA CREDENTIALS
 // =====================================================
 
-const username = process.env.TRUEDATA_USERNAME;
-const password = process.env.TRUEDATA_PASSWORD;
-const port = Number(process.env.TRUEDATA_LIVE_PORT || 8086);
+const getTrueDataConfig = () => ({
+      username: process.env.TRUEDATA_USERNAME?.trim(),
+      password: process.env.TRUEDATA_PASSWORD?.trim(),
+      port: Number(process.env.TRUEDATA_LIVE_PORT || 8086),
+});
 
 // =====================================================
 // HISTORICAL API
@@ -79,6 +81,8 @@ const normalizeSymbol = (symbol) => {
 
 export const connectTrueData = () => {
       try {
+            const { username, password, port } = getTrueDataConfig();
+
             if (!username || !password) {
                   console.error("❌ TrueData credentials are missing");
                   return;
@@ -90,10 +94,10 @@ export const connectTrueData = () => {
 
             console.log("Connecting to TrueData WebSocket...");
             const url = `wss://push.truedata.in:${port}?user=${username}&password=${password}`;
-            
+
             // Mask credentials in logs
             const safeUrl = `wss://push.truedata.in:${port}?user=***&password=***`;
-            
+
             wsConnection = new WebSocket(url);
 
             wsConnection.on('open', () => {
@@ -104,7 +108,7 @@ export const connectTrueData = () => {
             wsConnection.on('message', (data) => {
                   try {
                         const jsonObj = JSON.parse(data);
-                        
+
                         if (jsonObj.success === false) {
                               console.error("TrueData Auth/Subscription Error:", jsonObj.message || jsonObj);
                               // Handle authentication failures without infinite retry loops
@@ -369,6 +373,8 @@ const getHistoricalAccessToken =
             // -------------------------------------------------
             // CREDENTIAL CHECK
             // -------------------------------------------------
+
+            const { username, password } = getTrueDataConfig();
 
             if (
                   !username ||
@@ -916,4 +922,4 @@ const gracefulShutdown = () => {
 
 process.on("SIGINT", gracefulShutdown);
 process.on("SIGTERM", gracefulShutdown);
-process.on("SIGUSR2", gracefulShutdown); // For nodemon restarts
+process.on("SIGUSR2", gracefulShutdown); // For nodemon restarts

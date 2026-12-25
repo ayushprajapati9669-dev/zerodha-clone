@@ -1,19 +1,31 @@
+import { fileURLToPath } from "node:url";
+import react from "@vitejs/plugin-react";
+import { loadEnv } from "vite";
+import { defineConfig } from "vitest/config";
 
-import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vitest/config'
+export default defineConfig(({ mode }) => {
+  const rootDir = fileURLToPath(new URL(".", import.meta.url));
+  const env = loadEnv(mode, rootDir, "");
+  const port = Number(env.VITE_PORT || env.PORT || 5173);
 
-export default defineConfig({
-  plugins: [react()],
+  return {
+    plugins: [react()],
 
-  server: {
-    port: 5173, // Login frontend
-    strictPort: true,
-  },
+    server: {
+      port,
+      strictPort: true,
+    },
 
-  test: {
-    globals: true,
-    environment: 'jsdom',
-    setupFiles: './src/test/setup.js',
-    css: true,
-  },
-})
+    preview: {
+      port,
+      strictPort: true,
+    },
+
+    test: {
+      globals: true,
+      environment: "jsdom",
+      setupFiles: "./src/test/setup.js",
+      css: true,
+    },
+  };
+});

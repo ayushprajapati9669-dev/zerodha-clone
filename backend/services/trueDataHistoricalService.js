@@ -14,11 +14,10 @@ const HISTORY_BASE_URL =
 // TrueData Credentials
 // ==================================================
 
-const username =
-      process.env.TRUEDATA_USERNAME;
-
-const password =
-      process.env.TRUEDATA_PASSWORD;
+const getTrueDataCredentials = () => ({
+      username: process.env.TRUEDATA_USERNAME?.trim(),
+      password: process.env.TRUEDATA_PASSWORD?.trim(),
+});
 
 // ==================================================
 // Access Token Cache
@@ -42,6 +41,9 @@ const getTrueDataAccessToken = async () => {
             }
 
             // Check credentials
+            const { username, password } =
+                  getTrueDataCredentials();
+
             if (!username || !password) {
                   throw new Error(
                         "TrueData username or password is missing",

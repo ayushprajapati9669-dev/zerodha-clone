@@ -3,6 +3,7 @@ import axios from "axios";
 import { AppContext } from "../context/AppContext";
 import "../styles/setting.css";
 import NotificationPreferences from "../components/NotificationPreferences";
+import { FRONTEND_LOGIN_URL } from "../config/api";
 
 function Settings() {
   const { currentUser, userLoading, setCurrentUser, theme, setTheme } =
@@ -314,7 +315,7 @@ function Settings() {
         withCredentials: true,
       });
 
-      window.location.href = "/";
+      window.location.href = FRONTEND_LOGIN_URL;
     } catch (error) {
       console.error(error);
 

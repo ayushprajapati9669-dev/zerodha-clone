@@ -1,5 +1,5 @@
+import "dotenv/config";
 import express from "express";
-import dotenv from "dotenv";
 import connectDB from "./db/connectDB.js";
 import bodyParser from "body-parser";
 import cors from "cors";
@@ -28,24 +28,13 @@ import tournamentRoutes from "./routes/tournamentRoutes.js";
 
 import { connectTrueData } from "./services/trueDataService.js";
 import { syncActiveTournamentsLifecycle } from "./services/tournamentService.js";
-
-dotenv.config();
+import { createCorsOptions } from "./utils/corsConfig.js";
 
 const app = express();
+app.set("trust proxy", 1);
 
-const PORT = process.env.PORT || 3000;
-const allowedOrigins = [
-      "http://localhost:5173",
-      "http://localhost:5174",
-      ...(process.env.CLIENT_URLS || "")
-            .split(",")
-            .map((url) => url.trim())
-            .filter(Boolean),
-];
-const corsOptions = {
-      origin: [...new Set(allowedOrigins)],
-      credentials: true,
-};
+const PORT = Number(process.env.PORT || 3000);
+const corsOptions = createCorsOptions(process.env);
 
 // Create HTTP server
 const server = createServer(app);
@@ -100,10 +89,34 @@ app.use("/api/backtest", backtestRoutes);
 
 app.use("/api/tournaments", tournamentRoutes);
 
+app.get("/", (req, res) => {
+      res.status(200).json({
+            status: "OK",
+            message: "Zerodha Clone Backend is running",
+      });
+});
+
 app.get("/health", (req, res) => {
       res.status(200).json({
             status: "OK",
             message: "Zerodha Clone Backend is running",
+      });
+});
+
+app.use((err, req, res, next) => {
+      if (res.headersSent) {
+            return next(err);
+      }
+
+      const statusCode = err.statusCode || err.status || 500;
+      console.error("Unhandled request error:", err.message);
+
+      return res.status(statusCode).json({
+            success: false,
+            message:
+                  statusCode >= 500 && process.env.NODE_ENV === "production"
+                        ? "Internal server error"
+                        : err.message || "Internal server error",
       });
 });
 // ===============================
@@ -160,6 +173,10 @@ io.on("connection", (socket) => {
 
 const startServer = async () => {
       try {
+            if (!process.env.JWT_SECRET?.trim()) {
+                  throw new Error("JWT_SECRET is not set. Add it to backend/.env or host environment variables.");
+            }
+
             await connectDB();
 
             console.log("MongoDB connected");
@@ -175,7 +192,7 @@ const startServer = async () => {
             });
       } catch (error) {
             console.error(
-                  "Database connection failed:",
+                  "Server startup failed:",
                   error.message,
             );
             process.exitCode = 1;

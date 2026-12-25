@@ -1,11 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-
-const frontendLoginUrl = new URL(
-  "/login",
-  import.meta.env.VITE_FRONTEND_URL ||
-    (import.meta.env.DEV ? "http://localhost:5173" : window.location.origin),
-).toString();
+import { FRONTEND_LOGIN_URL } from "../config/api";
 
 function ProtectedRoute({ children }) {
   const [loading, setLoading] = useState(true);
@@ -34,7 +29,7 @@ function ProtectedRoute({ children }) {
   }
 
   if (!isAuthenticated) {
-    window.location.href = frontendLoginUrl;
+    window.location.href = FRONTEND_LOGIN_URL;
     return null;
   }
 
