@@ -21,7 +21,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
   return (
     <AppProvider>
-      <BrowserRouter>
+      <BrowserRouter basename="/dashboard">
         <Routes>
           <Route
             element={
@@ -30,8 +30,7 @@ function App() {
               </ProtectedRoute>
             }
           >
-            <Route index element={<Navigate to="/dashboard" replace />} />
-            <Route path="/dashboard" element={<Dashboard />} />
+            <Route index element={<Dashboard />} />
             <Route path="/analytics" element={<PortfolioAnalytics />} />
             <Route path="/risk" element={<RiskManagement />} />
             <Route path="/holdings" element={<Holdings />} />
@@ -47,7 +46,7 @@ function App() {
             <Route path="/tournaments" element={<Navigate to="/paper-trading" replace />} />
             <Route path="/admin/tournaments" element={<TournamentAdmin />} />
           </Route>
-          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
     </AppProvider>

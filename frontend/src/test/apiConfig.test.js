@@ -15,7 +15,7 @@ describe("frontend config/api", () => {
     const { API_BASE_URL, DASHBOARD_URL } = await import("../config/api");
 
     expect(API_BASE_URL).toBe("http://localhost:3000");
-    expect(DASHBOARD_URL).toBe("http://localhost:5174/dashboard");
+    expect(DASHBOARD_URL).toBe("http://localhost:5174/dashboard/");
   });
 
   test("normalizes env URLs without scheme or with trailing slash", async () => {
@@ -25,7 +25,17 @@ describe("frontend config/api", () => {
     const { API_BASE_URL, DASHBOARD_URL } = await import("../config/api");
 
     expect(API_BASE_URL).toBe("https://api.example.com");
-    expect(DASHBOARD_URL).toBe("https://trade.example.com/dashboard");
+    expect(DASHBOARD_URL).toBe("https://trade.example.com/dashboard/");
+  });
+
+  test("handles EC2 same-origin root and bare IPv4 values", async () => {
+    const { normalizeBaseUrl } = await import("../config/api");
+
+    expect(normalizeBaseUrl("/")).toBe("");
+    expect(normalizeBaseUrl("203.0.113.10/")).toBe("http://203.0.113.10");
+    expect(normalizeBaseUrl("/dashboard/")).toBe(
+      `${window.location.origin}/dashboard`,
+    );
   });
 
   test("uses custom local ports from env when URLs are unset", async () => {
@@ -37,6 +47,6 @@ describe("frontend config/api", () => {
     const { API_BASE_URL, DASHBOARD_URL } = await import("../config/api");
 
     expect(API_BASE_URL).toBe("http://localhost:4000");
-    expect(DASHBOARD_URL).toBe("http://localhost:6174/dashboard");
+    expect(DASHBOARD_URL).toBe("http://localhost:6174/dashboard/");
   });
 });

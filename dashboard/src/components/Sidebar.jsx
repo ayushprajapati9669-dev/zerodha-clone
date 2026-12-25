@@ -20,7 +20,7 @@ function Sidebar() {
           <i className="bi bi-robot"></i>
           <span>AI Assistant</span>
         </NavLink>
-        <NavLink to={"/dashboard"} className="sidebar-link">
+        <NavLink to="/" end className="sidebar-link">
           <i className="bi bi-grid"></i>
           <span>Dashboard</span>
         </NavLink>

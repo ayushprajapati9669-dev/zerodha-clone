@@ -40,7 +40,7 @@ function TopNavigation() {
   const getPageTitle = () => {
     const path = location.pathname;
 
-    if (path.includes("/dashboard")) {
+    if (path === "/" || path.includes("/dashboard")) {
       return "Dashboard";
     }
 

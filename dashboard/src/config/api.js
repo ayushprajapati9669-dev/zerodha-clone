@@ -7,13 +7,27 @@ const isLocalHost = () =>
 export const normalizeBaseUrl = (value) => {
   if (!value || typeof value !== "string") return "";
   const trimmed = value.trim();
-  if (!trimmed) return "";
+  if (!trimmed || trimmed === "/") return "";
+
+  if (trimmed.startsWith("/")) {
+    const origin =
+      typeof window !== "undefined" ? window.location.origin : "";
+    if (!origin) return trimmed.replace(/\/+$/, "");
+    try {
+      return new URL(trimmed, origin).toString().replace(/\/+$/, "");
+    } catch {
+      return trimmed.replace(/\/+$/, "");
+    }
+  }
 
   const hasScheme = /^https?:\/\//i.test(trimmed);
-  const isLocal = /^(localhost|127\.0\.0\.1)(:|\/|$)/i.test(trimmed);
+  const isLocalOrIp =
+    /^(localhost|127\.0\.0\.1|\d{1,3}(?:\.\d{1,3}){3})(?::|\/|$)/i.test(
+      trimmed,
+    );
   const candidate = hasScheme
     ? trimmed
-    : `${isLocal ? "http" : "https"}://${trimmed}`;
+    : `${isLocalOrIp ? "http" : "https"}://${trimmed}`;
 
   try {
     return new URL(candidate).toString().replace(/\/+$/, "");
@@ -31,13 +45,11 @@ const resolveApiBaseUrl = () => {
     return `http://localhost:${port}`;
   }
 
-  console.error(
-    "[config/api] VITE_API_URL is not configured for production build.",
-  );
+  // Same-origin deployment (e.g. Nginx reverse-proxying /api and /socket.io)
   return "";
 };
 
-const resolveAppUrl = (envValue, fallbackPort, path, envName) => {
+const resolveAppUrl = (envValue, fallbackPort, path) => {
   const configured = normalizeBaseUrl(envValue);
   let baseUrl = configured;
 
@@ -45,11 +57,12 @@ const resolveAppUrl = (envValue, fallbackPort, path, envName) => {
     if (import.meta.env.DEV || isLocalHost()) {
       baseUrl = `http://localhost:${fallbackPort}`;
     } else {
-      console.error(
-        `[config/api] ${envName} is not configured for production build.`,
-      );
       baseUrl = typeof window !== "undefined" ? window.location.origin : "";
     }
+  }
+
+  if (!baseUrl) {
+    return path.startsWith("/") ? path : `/${path}`;
   }
 
   try {
@@ -66,7 +79,6 @@ export const FRONTEND_LOGIN_URL = resolveAppUrl(
   import.meta.env.VITE_FRONTEND_URL,
   import.meta.env.VITE_FRONTEND_PORT || "5173",
   "/login",
-  "VITE_FRONTEND_URL",
 );
 
 axios.defaults.baseURL = API_BASE_URL;

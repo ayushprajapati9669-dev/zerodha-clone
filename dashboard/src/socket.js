@@ -1,7 +1,7 @@
 import { io } from "socket.io-client";
 import { API_BASE_URL } from "./config/api";
 
-const socket = io(API_BASE_URL, {
+const socket = io(API_BASE_URL || undefined, {
       withCredentials: true,
 
       // AppContext currentUser milne ke baad manually connect karega

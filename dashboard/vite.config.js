@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
   const port = Number(env.VITE_PORT || env.PORT || 5174);
 
   return {
+    base: "/dashboard/",
     plugins: [react()],
     server: {
       port,
